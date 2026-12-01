@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-navy-950: #0A1727;
+  --color-navy-900: #0F2138;
+  --color-navy-800: #18304F;
+  --color-navy-700: #23426B;
+
+  --color-ivory: #FAF8F5;
+  --color-sand-50: #F8F5F0;
+  --color-sand-100: #F3EFE8;
+  --color-sand-200: #E6DDD0;
+  --color-sand-300: #D7CBB8;
+
+  --color-gold-300: #E4CF9E;
+  --color-gold-400: #D4B574;
+  --color-gold-500: #C5A059;
+  --color-gold-600: #A8843E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.shadow-card {
+  box-shadow: 0 8px 28px -8px rgba(15, 33, 56, 0.08), 0 2px 8px -2px rgba(15, 33, 56, 0.04);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 20px 40px -12px rgba(15, 33, 56, 0.14), 0 4px 14px -4px rgba(15, 33, 56, 0.06);
+}
+
+.shadow-search {
+  box-shadow: 0 24px 60px -15px rgba(10, 23, 39, 0.28), 0 4px 16px -4px rgba(10, 23, 39, 0.12);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EFE8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0C4B1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B0A08A;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
